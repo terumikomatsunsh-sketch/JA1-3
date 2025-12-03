@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>英語クイズ（中学3年解説・Aパート）</title>
+<style>
+body{font-family:-apple-system,Meiryo;padding:18px;background:#f7f9f9}
+.card{background:#fff;padding:16px;margin-bottom:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.question{font-weight:600;margin-bottom:8px}
+.choice{display:flex;gap:8px;padding:8px;border:1px solid #ddd;border-radius:8px;margin-bottom:6px;cursor:pointer;}
+.choice:hover{background:#f0f0f0;}
+.result{margin-top:8px;padding:8px;border-radius:8px;font-weight:600;display:none}
+.correct{background:#ecffef;border:1px solid #9ef0b8}
+.wrong{background:#ffecec;border:1px solid #ffb3b3}
+.explain{margin-top:6px;font-weight:normal;font-size:14px;}
+</style>
+</head>
+<body>
+<h1>英語選択クイズ（中学3年解説・Aパート）</h1>
+
+<p style="margin-top: 20px;">
+  <a href="quiz_grade3_select_A.html" download="英語選択クイズ_中学3年解説_Aパート.html" style="padding: 10px 15px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+    このクイズをダウンロードして保存する
+  </a>
+</p>
+
+<p>次の文の（ ）に入る最も適切なものをa. b. c. d. の中から一つ選び、解答してください。</p>
+<div id="quiz"></div>
+
+<script>
+const data = [
+  // JA-1.jpgからの問題 (Q1-Q9)
+  {
+    id: 1,
+    q: "My brother made lunch (    ) yesterday.",
+    choices: ["a. me", "b. for me", "c. to me", "d. on me"],
+    answer: "b",
+    explain: "動詞**make**（作る）を「〜のために」という意味で使う場合、**make A for B**（BのためにAを作る）という形をとります。したがって、**for me**が正解です。",
+  },
+  {
+    id: 2,
+    q: "It (    ) tomorrow morning.",
+    choices: ["a. didn’t rain", "b. won’t rain", "c. wasn’t raining", "d. hasn’t rained"],
+    answer: "b",
+    explain: "文末の**tomorrow morning**（明日の朝）は**未来**を表します。未来の否定形は**will not** (won’t) + 動詞の原形です。",
+  },
+  {
+    id: 3,
+    q: "It’s useful (    ) about science.",
+    choices: ["a. learn", "b. learns", "c. learned", "d. to learn"],
+    answer: "d",
+    explain: "**It is 形容詞 to V**は「**〜することは...だ**」という**to不定詞の名詞的用法**です。この`It`は形式主語で、本当の主語は**to learn**（学ぶこと）です。",
+  },
+  {
+    id: 4,
+    q: "I’ll (    ) finish my report by tomorrow.",
+    choices: ["a. can", "b. could", "c. be able to", "d. am able to"],
+    answer: "c",
+    explain: "**I’ll** (I will) と助動詞**will**がすでに使われているため、続けて**can**は使えません。未来の能力を表すには、**can**の代わりとなる**be able to**（〜できる）を使います。",
+  },
+  {
+    id: 5,
+    q: "Jim (    ) tempura once before he came to Japan.",
+    choices: ["a. eat", "b. will eat", "c. has eaten", "d. had eaten"],
+    answer: "d",
+    explain: "**before he came to Japan**（彼が日本に来る**前**）と、**過去のある時点よりもさらに前の過去**を表すため、**過去完了形**（had + 過去分詞）を使います。",
+  },
+  {
+    id: 6,
+    q: "Nick will (    ) enough money to buy a new bicycle next month.",
+    choices: ["a. saves", "b. be saved", "c. have saved", "d. has saved"],
+    answer: "c",
+    explain: "**next month**（来月）までに**貯めてしまっているだろう**という、未来のある時点での完了を表す**未来完了形**（will have + 過去分詞）を使います。",
+  },
+  {
+    id: 7,
+    q: "(    ) I had a lot of homework, I went shopping with my friend.",
+    choices: ["a. Though", "b. That", "c. But", "d. So"],
+    answer: "a",
+    explain: "「たくさんの宿題があった**けれども**、買い物に行った」という**逆接**の関係です。「〜にもかかわらず」という意味の**接続詞 Though**が適切です。",
+  },
+  {
+    id: 8,
+    q: "That picture was (    ) by my mother last year.",
+    choices: ["a. draws", "b. drew", "c. drawn", "d. drawing"],
+    answer: "c",
+    explain: "**was (    ) by my mother**とあるので、「〜によって描かれた」という**受け身（受動態）**です。be動詞の後には**過去分詞**（draw - drew - **drawn**）を使います。",
+  },
+  {
+    id: 9,
+    q: "Maria asked me (    ) her some water.",
+    choices: ["a. bring", "b. bringing", "c. brought", "d. to bring"],
+    answer: "d",
+    explain: "**ask + 人 + to不定詞**で「（人）に〜するように頼む」という意味になります。**to bring**（持ってくること）が正解です。",
+  },
+
+  // JA-2.jpgからの問題 (Q10-Q17)
+  {
+    id: 10,
+    q: "The tea was (    ) hot that I couldn’t drink it.",
+    choices: ["a. too", "b. so", "c. much", "d. enough"],
+    answer: "b",
+    explain: "**so 形容詞/副詞 that S V**は「**とても...なので〜だ**」という、結果を表す構文です。ここでは**so hot that**（とても熱いので〜）が正解です。",
+  },
+  {
+    id: 11,
+    q: "A : Has Emily finished doing the dishes (    )? B : Yes, she has.",
+    choices: ["a. ago", "b. just", "c. never", "d. yet"],
+    answer: "d",
+    explain: "**yet**は**現在完了形**の疑問文で「**もう**（すでに）」という意味で使われます。肯定の返答が`Yes`なので文脈に合います。",
+  },
+  {
+    id: 12,
+    q: "I saw her (    ) off the chair.",
+    choices: ["a. fall", "b. falls", "c. fell", "d. fallen"],
+    answer: "a",
+    explain: "**see**は「〜が...するのを見る」という**知覚動詞**です。**see + O + 動詞の原形**（または現在分詞）という形をとるため、原形の**fall**が正解です。",
+  },
+  {
+    id: 13,
+    q: "This book is known (    ) everybody.",
+    choices: ["a. in", "b. to", "c. from", "d. with"],
+    answer: "b",
+    explain: "「〜に知られている」という熟語は**be known to...**です。受動態のbyは動作主を表しますが、**known**の場合は**to**を使って知られている対象を示します。",
+  },
+  {
+    id: 14,
+    q: "If I (    ) you, I would go to the zoo with them.",
+    choices: ["a. be", "b. am", "c. were", "d. would be"],
+    answer: "c",
+    explain: "**If S 過去形, S would V**は「もし〜ならば、…だろうに」という**仮定法過去**の構文です。**be動詞は主語に関わらずwere**を使うのが特徴です。",
+  },
+  {
+    id: 15,
+    q: "These are the pictures (    ) in Canada.",
+    choices: ["a. take", "b. took", "c. taken", "d. taking"],
+    answer: "c",
+    explain: "**pictures**（写真）と**in Canada**の間に入り、**pictures**を修飾します。「カナダで**撮られた**写真」という意味になるため、**過去分詞**の**taken**を使います。（`which were taken`が省略されています）",
+  },
+  {
+    id: 16,
+    q: "A : Do you eat breakfast? B : Yes. I usually get up early (    ) breakfast.",
+    choices: ["a. make", "b. making", "c. to make", "d. at making"],
+    answer: "c",
+    explain: "早起きする**目的**が「朝食を**作るため**」なので、**to不定詞の副詞的用法**（〜するために）の**to make**を使います。",
+  },
+  {
+    id: 17,
+    q: "A : Who sings (    ) in your class? B : David does.",
+    choices: ["a. as good like", "b. as well repair", "c. better", "d. the best"],
+    answer: "d",
+    explain: "**in your class**（クラスの中で）と、3つ以上のものを比較する範囲が示されているため、「**最も上手に**歌う」という**最上級**を使います。**well**（上手に）の最上級は**best**です。",
+  },
+
+  // JA-3.jpgからの問題 (Q18-Q20)
+  {
+    id: 18,
+    q: "A : (    ) have you known each other? B : For ten years.",
+    choices: ["a. Where", "b. When", "c. How long", "d. How many times"],
+    answer: "c",
+    explain: "返答が**For ten years**（10年間）と**期間**を表しているので、「**どれくらいの期間**」という意味の**How long**が正解です。",
+  },
+  {
+    id: 19,
+    q: "This fridge doesn't (    ) so much energy. It's good for the environment.",
+    choices: ["a. consume", "b. prevent", "c. observe", "d. suspect"],
+    answer: "a",
+    explain: "「この冷蔵庫はそんなに多くのエネルギーを**消費しない**。環境に良い」という文脈です。「消費する」という意味の**consume**が正解です。",
+  },
+  {
+    id: 20,
+    q: "A : How can I apply for this course? B : Please (    ) this application form.",
+    choices: ["a. carry out", "b. fill out", "c. stop by", "d. get rid of"],
+    answer: "b",
+    explain: "「このコースにどうやって申し込めますか？」という質問に対し、「この申込用紙を**記入して**ください」と答えるのが自然です。「（書類に）記入する」という意味の**fill out**が正解です。",
+  }
+];
+
+function createQuestion(item){
+ let w=document.createElement("div");w.className="card";
+ let q=document.createElement("div");q.className="question";q.textContent=`(${item.id}) `+item.q;w.appendChild(q);
+ item.choices.forEach((t,i)=>{
+   let lab=document.createElement("label");lab.className="choice";
+   let r=document.createElement("input");r.type="radio";r.name="q"+item.id;r.value=String.fromCharCode(97+i);
+   
+   // クリックで解答を表示するイベント
+   r.onchange=()=>show(item,r.value,w);
+   lab.onclick = (e) => { // labelのクリックイベントでradioを操作
+      if (e.target.tagName !== 'INPUT') {
+         r.checked = true;
+         r.onchange();
+      }
+   };
+   
+   lab.appendChild(r);
+   lab.appendChild(document.createTextNode(t));
+   w.appendChild(lab);
+ });
+ let res=document.createElement("div");res.className="result";w.appendChild(res);
+ return w;
+}
+
+function show(item,val,wrap){
+ // 一度解答したら他の選択肢を選択できなくする
+ wrap.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = true);
+ wrap.querySelectorAll('.choice').forEach(choice => choice.style.cursor = 'default');
+
+ let res=wrap.querySelector(".result");res.style.display="block";
+ if(val===item.answer){
+   res.className="result correct";
+   res.innerHTML="**正解！**<div class='explain'>【解説】 "+item.explain+"</div>";
+ }else{
+   const idx=item.answer.charCodeAt(0)-97;
+   const correct=item.choices[idx];
+   res.className="result wrong";
+   res.innerHTML="**不正解。**正しい答えは "+correct+" です。<div class='explain'>【解説】 "+item.explain+"</div>";
+ }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    data.forEach(x=>document.getElementById("quiz").appendChild(createQuestion(x)));
+});
+</script></body></html>
